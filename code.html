@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FRUBIAA | Cyber-Minimalist Energy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800;900&amp;family=Manrope:wght@400;500;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#b8f600",
+                        "background": "#0a0a0a",
+                        "surface": "#111111",
+                        "surface-variant": "#1a1a1a",
+                        "on-background": "#e5e2e1",
+                        "on-surface": "#c3caac",
+                        "outline": "#b8f600",
+                        "outline-dim": "rgba(184, 246, 0, 0.2)"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1440px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "margin-desktop": "80px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Hanken Grotesk", "sans-serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        html { scroll-behavior: smooth; }
+        body { background-color: #0a0a0a; color: #e5e2e1; font-family: 'Manrope', sans-serif; }
+        
+        .cyber-border {
+            border: 1px solid #b8f600;
+            position: relative;
+        }
+        .cyber-border::before {
+            content: '';
+            position: absolute;
+            top: -1px; left: -1px;
+            width: 10px; height: 10px;
+            border-top: 2px solid #b8f600;
+            border-left: 2px solid #b8f600;
+        }
+
+        .cyber-panel {
+            background: rgba(17, 17, 17, 0.8);
+            border: 1px solid rgba(184, 246, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        .cyber-panel:hover {
+            border-color: #b8f600;
+            background: rgba(17, 17, 17, 1);
+        }
+
+        .grid-bg {
+            background-image: linear-gradient(rgba(184, 246, 0, 0.05) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(184, 246, 0, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .text-huge {
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 0.9;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+        }
+
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(184, 246, 0, 0.1);
+            position: absolute;
+            animation: scan 4s linear infinite;
+        }
+        @keyframes scan {
+            from { top: 0%; }
+            to { top: 100%; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .poster-wall {
+            background:
+                radial-gradient(circle at top, rgba(184, 246, 0, 0.16), transparent 42%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 18%),
+                #111111;
+            border: 1px solid rgba(184, 246, 0, 0.12);
+        }
+
+        .poster-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.2));
+            border: 1px solid rgba(184, 246, 0, 0.2);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+            transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .poster-card:hover {
+            transform: translateY(-6px);
+            border-color: #b8f600;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(184, 246, 0, 0.18);
+        }
+
+        .poster-caption {
+            background: linear-gradient(90deg, rgba(184, 246, 0, 0.16), rgba(184, 246, 0, 0.04));
+            border-top: 1px solid rgba(184, 246, 0, 0.16);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden selection:bg-primary selection:text-background">
+<div class="fixed inset-0 grid-bg pointer-events-none opacity-40 z-0"></div>
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 w-full border-b border-primary/20 bg-background/80 backdrop-blur-md z-50 flex justify-between items-center px-8 py-4">
+<div class="font-headline text-3xl font-black tracking-tighter text-primary">FRUBIAA</div>
+<div class="hidden md:flex gap-10 items-center">
+<a class="font-mono text-xs tracking-widest text-primary hover:text-white transition-colors" href="#experience">[ EXPERIENCE ]</a>
+<a class="font-mono text-xs tracking-widest text-on-surface hover:text-primary transition-colors" href="#features">[ FEATURES ]</a>
+<a class="font-mono text-xs tracking-widest text-on-surface hover:text-primary transition-colors" href="#story">[ STORY ]</a>
+<a class="font-mono text-xs tracking-widest text-on-surface hover:text-primary transition-colors" href="#campaigns">[ CAMPAIGNS ]</a>
+</div>
+<button class="border border-primary text-primary font-mono text-[10px] px-6 py-2 uppercase tracking-[0.2em] hover:bg-primary hover:text-background transition-all">
+            Distribute_V1.0
+        </button>
+</nav>
+<!-- Hero -->
+<section class="relative min-h-screen flex items-center pt-24 overflow-hidden">
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 place-items-center relative z-10">
+<div class="w-full max-w-6xl space-y-8 text-center reveal">
+<div class="flex items-center gap-4">
+<div class="h-px flex-1 bg-primary/40"></div>
+<span class="font-mono text-[10px] text-primary uppercase tracking-[0.3em] whitespace-nowrap">System.initialize(adrenaline)</span>
+<div class="h-px flex-1 bg-primary/40"></div>
+</div>
+<h1 class="font-headline text-[clamp(4.5rem,12vw,11rem)] leading-[0.84] font-black uppercase text-background inline-block mx-auto">
+<span class="inline-block bg-primary px-5 md:px-10 py-2 md:py-4 tracking-[-0.05em]">FRUBIAA</span>
+</h1>
+<p class="font-body text-lg text-on-surface max-w-2xl mx-auto border-l-2 border-r-2 border-primary/30 px-6 py-2">
+                    Pure refreshment engineered for the digital front. Fuel your cycle with high-fidelity flavors and tactical hydration.
+                </p>
+<div class="flex flex-wrap justify-center gap-4 pt-4">
+<a class="inline-flex items-center justify-center bg-primary text-background font-mono text-xs font-bold px-12 py-5 uppercase tracking-widest hover:scale-[1.02] transition-transform" href="#experience">
+                        EXPLORE_UNIT
+                    </a>
+<button class="border border-primary/40 text-primary font-mono text-xs px-12 py-5 uppercase tracking-widest hover:border-primary transition-colors">
+                        BECOME_PARTNER
+                    </button>
+</div>
+</div>
+</div>
+<div class="absolute bottom-0 right-0 p-8 font-mono text-[10px] text-primary/40 text-right space-y-1">
+<div>LAT: 35.6895° N</div>
+<div>LNG: 139.6917° E</div>
+<div>STATUS: ONLINE</div>
+</div>
+</section>
+<!-- Collection -->
+<section class="py-32 bg-surface/50 border-y border-primary/10" id="experience">
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8 reveal">
+<div>
+<span class="font-mono text-[10px] text-primary mb-2 block">// DATA_SET: PRODUCTS</span>
+<h2 class="font-headline text-5xl md:text-7xl font-black uppercase">THE <span class="text-primary">COLLECTION</span></h2>
+</div>
+<div class="font-mono text-xs text-on-surface/60">
+                    LOAD_TIME: 0.003s <br/>
+                    COUNT: 03_UNITS
+                </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-0 border border-primary/20">
+<!-- Product 1 -->
+<div class="cyber-panel p-10 border-r border-primary/20 group relative overflow-hidden h-[650px] flex flex-col items-start reveal">
+<div class="scanline"></div>
+<span class="font-mono text-[10px] text-on-surface mb-12">REF_01 // SIP_OF_PARADISE</span>
+<div class="w-full flex justify-center mb-10">
+<img class="h-72 object-contain group-hover:scale-110 transition-transform duration-500" src="sip-of-paradise.webp"/>
+</div>
+<h3 class="font-headline text-3xl font-black mb-4">SIP OF PARADISE</h3>
+<p class="font-body text-sm text-on-surface/80 mb-8">Ultra-clean Lemon Mint infusion for peak hydration protocols.</p>
+<button class="mt-auto font-mono text-[10px] text-primary border-b border-primary py-2 tracking-[0.2em] group-hover:pl-4 transition-all uppercase">Analyze_Purity</button>
+</div>
+<!-- Product 2 -->
+<div class="cyber-panel p-10 border-r border-primary/20 bg-primary/5 group relative overflow-hidden h-[650px] flex flex-col items-start reveal">
+<div class="scanline" style="animation-delay: -1s"></div>
+<span class="font-mono text-[10px] text-primary mb-12">REF_02 // DRAGOON</span>
+<div class="w-full flex justify-center mb-10">
+<img class="h-72 object-contain group-hover:scale-110 transition-transform duration-500" src="dragoon.webp"/>
+</div>
+<h3 class="font-headline text-3xl font-black text-primary mb-4">DRAGOON</h3>
+<p class="font-body text-sm text-on-surface/80 mb-8">Flaming citrus notes designed to ignite your core drive.</p>
+<button class="mt-auto w-full bg-primary text-background font-mono text-[10px] py-4 font-bold tracking-[0.2em] uppercase">Activate_Unit</button>
+</div>
+<!-- Product 3 -->
+<div class="cyber-panel p-10 group relative overflow-hidden h-[650px] flex flex-col items-start reveal">
+<div class="scanline" style="animation-delay: -2s"></div>
+<span class="font-mono text-[10px] text-on-surface mb-12">REF_03 // LIMBUSS</span>
+<div class="w-full flex justify-center mb-10">
+<img class="h-72 object-contain group-hover:scale-110 transition-transform duration-500" src="limbuss.webp"/>
+</div>
+<h3 class="font-headline text-3xl font-black mb-4">LIMBUSS</h3>
+<p class="font-body text-sm text-on-surface/80 mb-8">Sharp, focused energy with zero crash architecture.</p>
+<button class="mt-auto font-mono text-[10px] text-primary border-b border-primary py-2 tracking-[0.2em] group-hover:pl-4 transition-all uppercase">Enter_The_Void</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Features -->
+<section class="py-32 relative" id="features">
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-left mb-20 reveal">
+<span class="font-mono text-[10px] text-primary tracking-[0.4em] uppercase mb-4 block">Spec_Sheets</span>
+<h2 class="font-headline text-5xl md:text-7xl font-black uppercase">WHY <span class="text-primary">FRUBIAA?</span></h2>
+<div class="h-px w-32 bg-primary mt-6"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border border-primary/20">
+<div class="cyber-panel p-12 border-b border-r border-primary/20 reveal">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">bolt</span>
+<h4 class="font-headline text-2xl font-black mb-4 uppercase">Instant Boost</h4>
+<p class="font-body text-sm text-on-surface/70 leading-relaxed">Fast-acting bio-available compounds for an immediate boost without the jitters.</p>
+</div>
+<div class="cyber-panel p-12 border-b border-r border-primary/20 reveal">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">eco</span>
+<h4 class="font-headline text-2xl font-black mb-4 uppercase">Raw Source</h4>
+<p class="font-body text-sm text-on-surface/70 leading-relaxed">Sourced globally from sustainable farms for a pure, unadulterated experience.</p>
+</div>
+<div class="cyber-panel p-12 border-b border-primary/20 reveal">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">water_drop</span>
+<h4 class="font-headline text-2xl font-black mb-4 uppercase">High Clarity</h4>
+<p class="font-body text-sm text-on-surface/70 leading-relaxed">Vibrant botanical notes that feel like a cold plunge on a summer day.</p>
+</div>
+<div class="cyber-panel p-12 border-r border-primary/20 reveal">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">groups</span>
+<h4 class="font-headline text-2xl font-black mb-4 uppercase">Next Gen</h4>
+<p class="font-body text-sm text-on-surface/70 leading-relaxed">Designed by and for the next generation of creative minds and athletes.</p>
+</div>
+<div class="cyber-panel p-12 border-r border-primary/20 reveal">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">auto_awesome</span>
+<h4 class="font-headline text-2xl font-black mb-4 uppercase">Unique DNA</h4>
+<p class="font-body text-sm text-on-surface/70 leading-relaxed">Experimental pairings that challenge the standard energy market.</p>
+</div>
+<div class="cyber-panel p-12 reveal">
+<span class="material-symbols-outlined text-primary text-4xl mb-6">science</span>
+<h4 class="font-headline text-2xl font-black mb-4 uppercase">Bio-Mapping</h4>
+<p class="font-body text-sm text-on-surface/70 leading-relaxed">Advanced molecular mapping to ensure every sip delivers targeted results.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Gallery -->
+<section class="py-32 bg-surface" id="campaigns">
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop">
+<h2 class="font-headline text-5xl md:text-8xl font-black mb-20 text-center uppercase">VISUAL_<span class="text-primary">DATA</span></h2>
+<div class="poster-wall p-4 md:p-6 xl:p-8">
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+<div class="poster-card xl:col-span-6 p-4 md:p-6 relative group reveal overflow-hidden min-h-[720px]">
+<div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none"></div>
+<div class="absolute top-4 left-4 z-10 font-mono text-[10px] tracking-[0.35em] text-primary uppercase bg-background/70 border border-primary/20 px-3 py-2">FEATURED_POSTER</div>
+<div class="h-full min-h-[640px] flex items-center justify-center bg-black/20 overflow-hidden">
+<img class="w-full h-full object-contain scale-[1.02] group-hover:scale-[1.05] transition-transform duration-700" src="poster-sip of paradise.webp" alt="Sip of Paradise poster"/>
+</div>
+<div class="poster-caption mt-4 flex items-center justify-between gap-4 px-4 py-3">
+<div>
+<span class="font-mono text-[10px] text-primary uppercase tracking-[0.3em] block">SIP_OF_PARADISE</span>
+<span class="font-body text-xs text-on-surface/70">Lemon mint mojito flavour</span>
+</div>
+<span class="font-mono text-[10px] text-on-surface/50">POSTER_01</span>
+</div>
+</div>
+<div class="xl:col-span-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="poster-card p-4 md:p-5 relative group reveal overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
+<div class="aspect-[4/5] overflow-hidden flex items-center justify-center bg-black/20">
+<img class="w-full h-full object-contain scale-100 group-hover:scale-[1.08] transition-transform duration-700" src="orangeflavour-poster.webp" alt="Activated orange flavour poster"/>
+</div>
+<div class="poster-caption mt-4 flex items-center justify-between gap-4 px-4 py-3">
+<div>
+<span class="font-mono text-[10px] text-primary uppercase tracking-[0.3em] block">ACTIVATED_ORANGE</span>
+<span class="font-body text-xs text-on-surface/70">Orange flavour power shot</span>
+</div>
+<span class="font-mono text-[10px] text-on-surface/50">POSTER_02</span>
+</div>
+</div>
+<div class="poster-card p-4 md:p-5 relative group reveal overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
+<div class="aspect-[4/5] overflow-hidden flex items-center justify-center bg-black/20">
+<img class="w-full h-full object-contain scale-100 group-hover:scale-[1.08] transition-transform duration-700" src="lamon-flavour.webp" alt="Lemon lime flavour poster"/>
+</div>
+<div class="poster-caption mt-4 flex items-center justify-between gap-4 px-4 py-3">
+<div>
+<span class="font-mono text-[10px] text-primary uppercase tracking-[0.3em] block">LIMBUSS_LEMON</span>
+<span class="font-body text-xs text-on-surface/70">Lemon lime focus blend</span>
+</div>
+<span class="font-mono text-[10px] text-on-surface/50">POSTER_03</span>
+</div>
+</div>
+<div class="poster-card p-4 md:p-5 relative group reveal overflow-hidden md:col-span-2 xl:col-span-2">
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
+<div class="aspect-[16/9] overflow-hidden flex items-center justify-center bg-black/20">
+<img class="w-full h-full object-contain scale-100 group-hover:scale-[1.06] transition-transform duration-700" src="poster.webp" alt="Frubia poster"/>
+</div>
+<div class="poster-caption mt-4 flex items-center justify-between gap-4 px-4 py-3">
+<div>
+<span class="font-mono text-[10px] text-primary uppercase tracking-[0.3em] block">FRUBIAA_POSTER</span>
+<span class="font-body text-xs text-on-surface/70">Brand master poster</span>
+</div>
+<span class="font-mono text-[10px] text-on-surface/50">POSTER_04</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Partner -->
+<section class="py-32 relative" id="story">
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-20">
+<div class="space-y-12 reveal">
+<div>
+<span class="font-mono text-[10px] text-primary tracking-[0.4em] uppercase mb-4 block">Chronicle_Log</span>
+<h2 class="font-headline text-5xl md:text-7xl font-black uppercase">OUR <br/><span class="text-primary">JOURNEY</span></h2>
+</div>
+<div class="space-y-10 border-l border-primary/20 pl-10">
+<div class="relative">
+<div class="absolute -left-[45px] top-1 w-[10px] h-[10px] bg-primary"></div>
+<h4 class="font-mono text-xs text-primary mb-2">2021 // PHASE_ZERO</h4>
+<p class="font-body text-sm text-on-surface">Engineers partner to redefine energy protocols for the digital native.</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[45px] top-1 w-[10px] h-[10px] border border-primary/50"></div>
+<h4 class="font-mono text-xs text-on-surface mb-2">2023 // BETA_NODE</h4>
+<p class="font-body text-sm text-on-surface/70">Limited nodes activated in Tokyo and Berlin. 100% capacity reached instantly.</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[45px] top-1 w-[10px] h-[10px] border border-primary/50"></div>
+<h4 class="font-mono text-xs text-on-surface mb-2">2024 // GLOBAL_SYNC</h4>
+<p class="font-body text-sm text-on-surface/70">System scaling globally. Official fuel for high-stakes creative summits.</p>
+</div>
+</div>
+</div>
+<div class="cyber-border p-12 bg-surface reveal">
+<h3 class="font-headline text-3xl font-black mb-10 uppercase tracking-tight">SYNC_WITH_FRUBIAA</h3>
+<form class="space-y-8">
+<div class="group">
+<label class="font-mono text-[10px] text-on-surface/50 group-focus-within:text-primary transition-colors uppercase">User_Name</label>
+<input class="w-full bg-transparent border-b border-primary/30 focus:border-primary outline-none py-3 text-on-background font-mono text-sm transition-all" placeholder="Enter identifier..." type="text"/>
+</div>
+<div class="group">
+<label class="font-mono text-[10px] text-on-surface/50 group-focus-within:text-primary transition-colors uppercase">Contact_Link</label>
+<input class="w-full bg-transparent border-b border-primary/30 focus:border-primary outline-none py-3 text-on-background font-mono text-sm transition-all" placeholder="name@domain.com" type="email"/>
+</div>
+<button class="w-full bg-primary text-background font-mono text-xs py-6 font-bold tracking-[0.3em] uppercase hover:invert transition-all">
+                        REQUEST_PARTNERSHIP_KIT
+                    </button>
+</form>
+</div>
+</div>
+</section>
+<!-- Promo Banner -->
+<section class="py-16 lg:py-24">
+    <div class="container mx-auto px-margin-mobile md:px-margin-desktop">
+        <div class="poster-card rounded-sm overflow-hidden relative poster-promo">
+            <img src="poster.webp" alt="Frubiaa Range" class="w-full h-auto object-cover block"/>
+            <div class="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/50"></div>
+            <div class="absolute left-6 bottom-6 text-left z-20">
+                <h3 class="font-headline text-3xl md:text-5xl font-black text-primary leading-tight">FEEL THE REFRESHING ENERGY</h3>
+                <p class="font-mono text-sm text-on-surface/70 mt-3">Order now on WhatsApp: <a href="https://wa.me/6289748480" class="text-primary underline">6289748480</a></p>
+            </div>
+            <div class="absolute right-6 top-6 z-20">
+                <a href="https://wa.me/6289748480" class="bg-primary text-background font-mono px-5 py-3 uppercase tracking-widest">Order Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="py-48 relative border-t border-primary/10">
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop text-center reveal">
+<h2 class="font-headline text-huge mb-10">FUEL_DAY. <br/><span class="text-primary">OWN_MOMENT.</span></h2>
+<p class="font-mono text-xs text-on-surface/60 max-w-xl mx-auto mb-16 tracking-widest uppercase">
+                // System.JoinEliteCircle() // Precision &gt; Hype //
+            </p>
+<div class="flex flex-wrap justify-center gap-6">
+<button class="bg-primary text-background font-mono text-xs font-black px-16 py-6 uppercase tracking-[0.3em] hover:scale-105 transition-transform">
+                    BUY_UNIT_NOW
+                </button>
+<button class="border border-primary text-primary font-mono text-xs px-16 py-6 uppercase tracking-[0.3em] hover:bg-primary/10 transition-colors">
+                    LOCATE_NODE
+                </button>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="py-20 border-t border-primary/10 bg-background relative overflow-hidden">
+<div class="container mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-12 gap-12 relative z-10">
+<div class="md:col-span-6">
+<div class="font-headline text-4xl font-black text-primary mb-6 tracking-tighter">FRUBIAA</div>
+<p class="font-mono text-[10px] text-on-surface/50 max-w-sm uppercase leading-relaxed">
+                    The premium energy standard for the digital native. Redefining hydration through science, art, and pure adrenaline. Version 2.0.4.
+                </p>
+</div>
+<div class="md:col-span-3">
+<h5 class="font-mono text-[10px] text-primary mb-6 tracking-widest uppercase">_LEGAL</h5>
+<ul class="space-y-3">
+<li><a class="font-mono text-[10px] text-on-surface/60 hover:text-primary transition-colors uppercase" href="#">Privacy_Policy</a></li>
+<li><a class="font-mono text-[10px] text-on-surface/60 hover:text-primary transition-colors uppercase" href="#">Terms_Of_Usage</a></li>
+<li><a class="font-mono text-[10px] text-on-surface/60 hover:text-primary transition-colors uppercase" href="#">Press_Manifesto</a></li>
+</ul>
+</div>
+<div class="md:col-span-3">
+<h5 class="font-mono text-[10px] text-primary mb-6 tracking-widest uppercase">_CONNECT</h5>
+<ul class="space-y-3">
+<li><a class="font-mono text-[10px] text-on-surface/60 hover:text-primary transition-colors uppercase" href="#">Support_Node</a></li>
+<li><a class="font-mono text-[10px] text-on-surface/60 hover:text-primary transition-colors uppercase" href="#">Inquiry_Form</a></li>
+<li><a class="font-mono text-[10px] text-on-surface/60 hover:text-primary transition-colors uppercase" href="#">Career_Path</a></li>
+</ul>
+</div>
+</div>
+<div class="mt-20 pt-10 border-t border-primary/5 text-center">
+<p class="font-mono text-[9px] tracking-[0.5em] text-on-surface/30 uppercase">© 2024 FRUBIAA_DRINKS. ENGINEERED_FOR_ADRENALINE. [SECURE_CONNECTION]</p>
+</div>
+</footer>
+<script>
+        // Reveal Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Random Glitch Effect Simulation
+        setInterval(() => {
+            const titles = document.querySelectorAll('.font-headline');
+            const random = Math.floor(Math.random() * titles.length);
+            const target = titles[random];
+            
+            target.style.transform = `translateX(${Math.random() * 2 - 1}px)`;
+            setTimeout(() => {
+                target.style.transform = 'translateX(0)';
+            }, 50);
+        }, 2000);
+    </script>
+</body></html>
